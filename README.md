@@ -45,19 +45,35 @@ Accessibility: keyboard-first controls, pause/mute, reduced-motion mode, high-co
 
 ## How to turn NightShift into a plugin / embed
 
-The core is a pure TypeScript package — no DOM, no dependencies:
+The core is a pure TypeScript package — no DOM, no dependencies.
+
+**Dev mode** (source imports, e.g. inside this repo or with a TS-aware bundler):
 
 ```ts
-import { Game } from 'nightshift'; // exports map: ./src/core/index.ts
+import { Game } from 'nightshift'; // resolves to ./src/core/index.ts
 
 const game = new Game(42);
 game.update({ turn: 1, boost: false }, 1 / 60);
 ```
 
+**Built mode** (after `npm run build`, plain JS from `dist/lib/`):
+
+```ts
+import { Game } from 'nightshift'; // resolves to ./dist/lib/core.js
+
+const game = new Game(42);
+game.update({ turn: 1, boost: false }, 1 / 60);
+```
+
+The package `exports` map points at `./dist/lib/core.js` (built) with `./src/core/index.ts` as the `types` source. Run `npm run build` (or `npm run build:lib` for just the library) before consuming the built files.
+
 Embed the full game as a Web Component:
 
 ```html
+<!-- dev: source module -->
 <script type="module" src="/src/plugin/nightshift-web-component.ts"></script>
+<!-- built: dist/lib/plugin.js -->
+<script type="module" src="/dist/lib/plugin.js"></script>
 <nightshift-game seed="42" muted reduced-motion></nightshift-game>
 ```
 
@@ -66,7 +82,10 @@ Attributes: `seed`, `muted`, `reduced-motion`, `high-contrast`. The element expo
 Or mount the UI directly:
 
 ```ts
+// dev
 import { mountNightShift } from './src/ui/app';
+// built (from dist/lib/plugin.js bundle or a TS-aware bundler):
+// import { mountNightShift } from 'nightshift/plugin';
 const handle = mountNightShift(document.getElementById('app')!, { seed: 42 });
 // handle.destroy() to tear down
 ```

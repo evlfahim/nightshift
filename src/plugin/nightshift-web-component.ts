@@ -65,3 +65,6 @@ if (typeof customElements !== 'undefined' && !customElements.get('nightshift-gam
 }
 
 export default NightShiftWebComponent;
+
+export { mountNightShift } from '../ui/app';
+export type { AppHandle, AppOptions } from '../ui/app';

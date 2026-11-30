@@ -5,9 +5,10 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc && vite build",
+    "build": "tsc && vite build && vite build --config vite.lib.config.ts",
     "preview": "vite preview",
-    "test": "vitest run"
+    "test": "vitest run",
+    "build:lib": "vite build --config vite.lib.config.ts"
   },
   "devDependencies": {
     "typescript": "~7.0.2",
@@ -16,8 +17,15 @@
   },
   "description": "Browser lighthouse survival game",
   "exports": {
-    ".": "./src/core/index.ts",
-    "./plugin": "./src/plugin/nightshift-web-component.ts"
+    ".": {
+      "types": "./src/core/index.ts",
+      "default": "./dist/lib/core.js"
+    },
+    "./plugin": {
+      "types": "./src/plugin/nightshift-web-component.ts",
+      "default": "./dist/lib/plugin.js"
+    }
   },
-  "main": "./src/core/index.ts"
+  "main": "./dist/lib/core.js",
+  "types": "./src/core/index.ts"
 }
