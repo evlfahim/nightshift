@@ -14,5 +14,10 @@
     "vite": "^8.4.0",
     "vitest": "^5.1.2"
   },
-  "description": "Browser lighthouse survival game"
+  "description": "Browser lighthouse survival game",
+  "exports": {
+    ".": "./src/core/index.ts",
+    "./plugin": "./src/plugin/nightshift-web-component.ts"
+  },
+  "main": "./src/core/index.ts"
 }
