@@ -42,6 +42,6 @@ Keep src/core pure and dependency-free; expose it as an npm-style package or Web
 - [x] 11. Add plugin wrapper: export core from src/core/index.ts and add src/plugin/nightshift-web-component.ts; run npm run build and a wrapper smoke test
 - [x] 12. Write README.md with how to run locally, how to test, how to play, and how to turn NightShift into a plugin/embed; verify commands from README and run npm test -- --run
 - [x] 13. Make the canvas focusable (tabindex/role) and/or attach key handlers to window so arrow/space/P/M/R work without clicking first
-- [ ] 14. Remove unused Vite scaffold files (src/counter.ts, src/assets/*, trivial smoke test) and wire or delete them
+- [x] 14. Remove unused Vite scaffold files (src/counter.ts, src/assets/*, trivial smoke test) and wire or delete them
 - [ ] 15. Fix README plugin examples to use built/dist imports and document the dev-vs-build script path
 - [ ] 16. Stop overwriting the canvas aria-label every frame; keep static label and rely on aria-live status announcements
