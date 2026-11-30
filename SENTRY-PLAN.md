@@ -30,7 +30,7 @@ Keep src/core pure and dependency-free; expose it as an npm-style package or Web
 
 ## Steps
 - [x] 1. Initialize Vite TypeScript project and add Vitest: npm create vite@latest nightshift -- --template vanilla-ts && cd nightshift && npm install && npm install -D vitest && npm test -- --run
-- [ ] 2. Add src/core/types.ts and src/core/rng.ts with seeded RNG and core state types; add tests/rng.test.ts and run npm test -- --run
+- [x] 2. Add src/core/types.ts and src/core/rng.ts with seeded RNG and core state types; add tests/rng.test.ts and run npm test -- --run
 - [ ] 3. Implement weather engine in src/core/weather.ts (wind, rain, fog, lightning, storm fronts); add tests/weather.test.ts and run npm test -- --run
 - [ ] 4. Implement light/beam survival rules in src/core/light.ts (energy, beam angle, storm drain, boost cost); add tests/light.test.ts and run npm test -- --run
 - [ ] 5. Implement streak/combo rules in src/core/streaks.ts with decay and weather modifiers; add tests/streaks.test.ts and run npm test -- --run

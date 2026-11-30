@@ -1,0 +1,1 @@
+- 2026-11-30 05:37 Step 1 done: Initialized Vite + TypeScript (vanilla-ts) project in the repo root (scaffolded into a temp subfolder, copied up, deleted). Renamed package to nightshift, added vitest (npm test = vitest run), added a smoke test, verified npm test -- --run passes (1 test) and npm run build succeeds. Title set to NightShift.
