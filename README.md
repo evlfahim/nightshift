@@ -1,8 +1,34 @@
 # NightShift
 
-A browser lighthouse survival game. Keep the beam alive through shifting weather, storms, and streak pressure — not a single score.
+A browser lighthouse survival game: keep the beam alive through shifting weather, storms, and streak pressure — not a single score.
 
-## How to run locally
+![NightShift desktop](docs/screenshots/desktop.png)
+
+![NightShift mobile](docs/screenshots/mobile.png)
+
+## Why NightShift is better
+
+| Alternative | Limitation | NightShift |
+| --- | --- | --- |
+| Generic arcade games | Static difficulty | Dynamic weather (wind, rain, fog, lightning, storm fronts) escalates every night |
+| Simple lighthouse/light demos | No survival loop | Light-energy meter, storm drain, and a streak/combo system with decay and weather modifiers |
+| Web games with logic tangled into the UI | Untestable, unreusable | Pure TypeScript core (`src/core/`) separated from rendering — no DOM, no dependencies |
+| Single-session scores | No strategy | Score, best-streak, and survival-time tracking with local save and risk/reward beam boosts |
+
+## Features
+
+- Core light-energy meter, beam angle, and storm survival loop
+- Dynamic weather system: wind, rain, fog, lightning, and storm fronts
+- Streak/combo system with decay, weather modifiers, and risk/reward beam boosts
+- Deterministic seeded RNG for reproducible runs and tests
+- Waves/night cycle with escalating weather and beacon demands
+- Score, best-streak, and survival-time tracking with local save
+- Accessible controls, pause, mute, reduced-motion mode, and keyboard support
+- Pure TypeScript core separated from rendering for plugin reuse
+- Canvas/DOM UI with responsive layout and no paid services
+- Unit tests for weather, streaks, scoring, and save/load
+
+## Install and run
 
 ```bash
 npm install
@@ -18,7 +44,7 @@ npm run build
 npm run preview
 ```
 
-## How to test
+## Tests
 
 ```bash
 npm test
@@ -31,7 +57,7 @@ Runs the full Vitest suite (core logic, weather, streaks, scoring, persistence, 
 - **Turn the beam** with `←` / `→` or `A` / `D` (or pointer drag / tap zones on the canvas).
 - **Boost** with `Space` / `Shift` / `W` / `↑` (or the boost zone) — costs light energy but builds streaks.
 - **Pause** with `P` or the pause button; **mute** with `M`; **reset** with the reset button.
-- Survive the night: weather (wind, rain, fog, lightning, storm fronts) drains energy and modifies streaks. Keep the beam alive as long as you can and chase your best streak.
+- Survive the night: weather drains energy and modifies streaks. Keep the beam alive as long as you can and chase your best streak.
 - Best score, best streak, and best survival time are saved locally (localStorage).
 
 Accessibility: keyboard-first controls, pause/mute, reduced-motion mode, high-contrast mode, aria-live status announcements, and labeled canvas/buttons.
@@ -43,7 +69,7 @@ Accessibility: keyboard-first controls, pause/mute, reduced-motion mode, high-co
 - `src/plugin/` — `<nightshift-game>` Web Component wrapper.
 - `tests/` — Vitest suites for all of the above.
 
-## How to turn NightShift into a plugin / embed
+## Plugin / embed
 
 The core is a pure TypeScript package — no DOM, no dependencies.
 
