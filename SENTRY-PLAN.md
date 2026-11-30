@@ -38,6 +38,6 @@ Keep src/core pure and dependency-free; expose it as an npm-style package or Web
 - [x] 7. Add save/load and settings in src/core/persistence.ts using localStorage behind an injected storage interface; add tests/persistence.test.ts and run npm test -- --run
 - [x] 8. Build a headless game loop in src/core/game.ts that advances state from input/events; add tests/game.test.ts and run npm test -- --run
 - [x] 9. Create responsive Canvas UI in src/ui/render.ts and input handling in src/ui/input.ts; add a smoke test for render/input wiring and run npm test -- --run
-- [ ] 10. Add pause, mute, reduced-motion, keyboard controls, and accessibility labels in src/ui/app.ts; run npm run build
+- [x] 10. Add pause, mute, reduced-motion, keyboard controls, and accessibility labels in src/ui/app.ts; run npm run build
 - [ ] 11. Add plugin wrapper: export core from src/core/index.ts and add src/plugin/nightshift-web-component.ts; run npm run build and a wrapper smoke test
 - [ ] 12. Write README.md with how to run locally, how to test, how to play, and how to turn NightShift into a plugin/embed; verify commands from README and run npm test -- --run

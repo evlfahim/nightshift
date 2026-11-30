@@ -38,7 +38,13 @@ function sanitizeNumber(raw: unknown): number {
 }
 
 export class Persistence {
-  constructor(private storage: StorageLike, private key: string = SAVE_KEY) {}
+  private storage: StorageLike;
+  private key: string;
+
+  constructor(storage: StorageLike, key: string = SAVE_KEY) {
+    this.storage = storage;
+    this.key = key;
+  }
 
   load(): SaveData {
     try {

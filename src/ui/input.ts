@@ -16,7 +16,6 @@ export class InputHandler {
   private keys = new Set<string>();
   private pointerTurn = 0;
   private pointerBoost = false;
-  private paused = false;
   private onAction?: (action: InputAction) => void;
 
   private boundKeyDown = (ev: any) => this.handleKey(ev, true);
@@ -24,7 +23,11 @@ export class InputHandler {
   private boundPointerDown = (ev: any) => this.handlePointer(ev, true);
   private boundPointerUp = () => this.handlePointer(null, false);
 
-  constructor(private target: InputTarget) {}
+  private target: InputTarget;
+
+  constructor(target: InputTarget) {
+    this.target = target;
+  }
 
   setActionHandler(fn: (action: InputAction) => void): void {
     this.onAction = fn;
