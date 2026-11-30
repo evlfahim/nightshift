@@ -88,3 +88,19 @@ describe('render/input wiring', () => {
     input.detach()
   })
 })
+
+describe('keyboard target', () => {
+  it('listens on a separate keyboard target (window) while pointer stays on canvas', () => {
+    const canvas = stubTarget()
+    const win = stubTarget()
+    const input = new InputHandler(canvas as any, win as any)
+    input.attach()
+    win.emit('keydown', { key: 'ArrowRight', preventDefault: () => {} })
+    expect(input.getInput().turn).toBe(1)
+    canvas.emit('keydown', { key: 'ArrowLeft', preventDefault: () => {} })
+    expect(input.getInput().turn).toBe(1) // canvas keydown ignored for keyboard
+    win.emit('keyup', { key: 'ArrowRight' })
+    expect(input.getInput().turn).toBe(0)
+    input.detach()
+  })
+})

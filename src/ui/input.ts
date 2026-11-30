@@ -24,9 +24,11 @@ export class InputHandler {
   private boundPointerUp = () => this.handlePointer(null, false);
 
   private target: InputTarget;
+  private keyboardTarget: InputTarget;
 
-  constructor(target: InputTarget) {
+  constructor(target: InputTarget, keyboardTarget?: InputTarget) {
     this.target = target;
+    this.keyboardTarget = keyboardTarget ?? target;
   }
 
   setActionHandler(fn: (action: InputAction) => void): void {
@@ -34,8 +36,8 @@ export class InputHandler {
   }
 
   attach(): void {
-    this.target.addEventListener('keydown', this.boundKeyDown);
-    this.target.addEventListener('keyup', this.boundKeyUp);
+    this.keyboardTarget.addEventListener('keydown', this.boundKeyDown);
+    this.keyboardTarget.addEventListener('keyup', this.boundKeyUp);
     this.target.addEventListener('pointerdown', this.boundPointerDown);
     this.target.addEventListener('pointerup', this.boundPointerUp);
     this.target.addEventListener('pointercancel', this.boundPointerUp);
@@ -43,8 +45,8 @@ export class InputHandler {
   }
 
   detach(): void {
-    this.target.removeEventListener('keydown', this.boundKeyDown);
-    this.target.removeEventListener('keyup', this.boundKeyUp);
+    this.keyboardTarget.removeEventListener('keydown', this.boundKeyDown);
+    this.keyboardTarget.removeEventListener('keyup', this.boundKeyUp);
     this.target.removeEventListener('pointerdown', this.boundPointerDown);
     this.target.removeEventListener('pointerup', this.boundPointerUp);
     this.target.removeEventListener('pointercancel', this.boundPointerUp);
@@ -69,9 +71,15 @@ export class InputHandler {
       this.onAction?.('reset');
       return;
     }
+    const t0 = ev?.target;
+    if (down && key === ' ' && t0 && typeof t0.closest === 'function' && t0.closest('button, input, select, textarea, a')) {
+      return; // let focused control handle Space
+    }
     if (down) this.keys.add(key);
     else this.keys.delete(key);
-    if (down && BOOST_KEYS.has(key)) ev.preventDefault?.();
+    const t = ev?.target;
+    const inApp = !t || t === this.keyboardTarget || (typeof t.closest === 'function' && t.closest('.nightshift-app'));
+    if (down && (BOOST_KEYS.has(key) || TURN_KEYS.has(key) || TURN_RIGHT.has(key)) && inApp) ev.preventDefault?.();
   }
 
   private handlePointer(ev: any, down: boolean): void {

@@ -55,7 +55,8 @@ export function mountNightShift(root: HTMLElement, options: AppOptions = {}): Ap
 
   const canvas = document.createElement('canvas');
   canvas.className = 'ns-canvas';
-  canvas.setAttribute('role', 'img');
+  canvas.setAttribute('role', 'application');
+  canvas.setAttribute('tabindex', '0');
   canvas.setAttribute('aria-label', 'NightShift lighthouse scene. Use arrow keys or A/D to turn the beam, hold Space to boost.');
 
   const controls = document.createElement('div');
@@ -84,7 +85,7 @@ export function mountNightShift(root: HTMLElement, options: AppOptions = {}): Ap
   const renderer = new Renderer();
 
   // --- Input ---
-  const input = new InputHandler(canvas);
+  const input = new InputHandler(canvas, typeof window !== 'undefined' ? window : canvas);
   input.setActionHandler((action: InputAction) => {
     if (action === 'pause') togglePause();
     else if (action === 'mute') toggleMute();
