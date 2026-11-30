@@ -203,8 +203,7 @@ export function mountNightShift(root: HTMLElement, options: AppOptions = {}): Ap
     const size = Renderer.fitCanvas(canvas, dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     renderer.draw(ctx as never, game.state, size, last / 1000);
-    canvas.setAttribute('aria-label',
-      `NightShift scene. Score ${Math.floor(game.state.score.score)}, energy ${Math.round(game.state.light.energy)}%, weather ${game.state.weather.kind}, streak ${game.state.streak.count}.`);
+    // Canvas keeps its static aria-label; dynamic state is announced via the aria-live status line.
   }
 
   function onResize(): void { draw(); }

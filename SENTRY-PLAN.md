@@ -44,4 +44,4 @@ Keep src/core pure and dependency-free; expose it as an npm-style package or Web
 - [x] 13. Make the canvas focusable (tabindex/role) and/or attach key handlers to window so arrow/space/P/M/R work without clicking first
 - [x] 14. Remove unused Vite scaffold files (src/counter.ts, src/assets/*, trivial smoke test) and wire or delete them
 - [x] 15. Fix README plugin examples to use built/dist imports and document the dev-vs-build script path
-- [ ] 16. Stop overwriting the canvas aria-label every frame; keep static label and rely on aria-live status announcements
+- [x] 16. Stop overwriting the canvas aria-label every frame; keep static label and rely on aria-live status announcements
