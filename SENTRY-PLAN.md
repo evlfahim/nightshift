@@ -34,7 +34,7 @@ Keep src/core pure and dependency-free; expose it as an npm-style package or Web
 - [x] 3. Implement weather engine in src/core/weather.ts (wind, rain, fog, lightning, storm fronts); add tests/weather.test.ts and run npm test -- --run
 - [x] 4. Implement light/beam survival rules in src/core/light.ts (energy, beam angle, storm drain, boost cost); add tests/light.test.ts and run npm test -- --run
 - [x] 5. Implement streak/combo rules in src/core/streaks.ts with decay and weather modifiers; add tests/streaks.test.ts and run npm test -- --run
-- [ ] 6. Implement scoring and night-cycle progression in src/core/score.ts; add tests/score.test.ts and run npm test -- --run
+- [x] 6. Implement scoring and night-cycle progression in src/core/score.ts; add tests/score.test.ts and run npm test -- --run
 - [ ] 7. Add save/load and settings in src/core/persistence.ts using localStorage behind an injected storage interface; add tests/persistence.test.ts and run npm test -- --run
 - [ ] 8. Build a headless game loop in src/core/game.ts that advances state from input/events; add tests/game.test.ts and run npm test -- --run
 - [ ] 9. Create responsive Canvas UI in src/ui/render.ts and input handling in src/ui/input.ts; add a smoke test for render/input wiring and run npm test -- --run
